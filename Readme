@@ -1,0 +1,42 @@
+<!-- Prepare the environment on an Ubuntu 24.04 system.
+
+Update the system package list.
+Install Python 3, pip, and the virtual environment tool.
+Create a Python virtual environment named kafka_venv and activate it.
+Install the kafka-python package inside the virtual environment.
+Use the following commands for reference:
+
+sudo apt update
+sudo apt install -y python3-pip python3-venv
+Ensure the virtual environment is activated before proceeding.
+
+Install kafka-python and kafka-python-ng packages inside the virtual environment -->
+
+step1: |
+  sudo apt update
+  sudo apt install -y python3-pip python3-venv
+  python3 -m venv kafka_venv
+  source kafka_venv/bin/activate
+  pip install kafka-python kafka-python-ng
+step2: |
+  # Ensure the virtual environment is activated before running any Kafka-related Python scripts.
+    source kafka_venv/bin/activate
+    run docker-compose up -d
+    make sure check the services are running properly.
+    docker-compose ps
+step3: |
+    create topics, produce and consume messages using kafka-python or kafka-python-ng within the activated virtual environment.
+Manage Kafka topics.
+
+Create a Kafka topic named sample-topic.
+List all available topics.
+Describe the details of the sample-topic.
+Use the following commands for reference:
+
+docker exec <container_name> kafka-topics \
+  --create \
+  --topic sample-topic \
+  --bootstrap-server localhost:9092 \
+  --partitions 1 \
+  --replication-factor 1
+
